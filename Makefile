@@ -4,7 +4,7 @@ YEAR ?= 2024
 MONTH ?= 1
 MONTHS ?= 2024-02 2024-03
 
-.PHONY: test check month months compare forecast dashboard numbers findings
+.PHONY: test check month months compare forecast dashboard numbers findings looker
 
 test:       ## run the unit tests
 	$(PY) -m pytest -q
@@ -35,3 +35,6 @@ numbers:    ## headline numbers for the summary
 
 findings:   ## findings draft and table catalog (run after the steps above)
 	$(PY) scripts/build_findings.py
+
+looker:     ## flat CSV exports for Looker Studio (dashboards/looker/)
+	$(PY) scripts/export_for_looker.py

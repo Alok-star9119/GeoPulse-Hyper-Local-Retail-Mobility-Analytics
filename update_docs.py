@@ -23,6 +23,9 @@ RUN_LINES = [
     ("scripts/forecast_baseline.py", "python scripts/forecast_baseline.py --year 2024 --month 1   # Day 13 baseline hourly demand forecasts"),
     ("scripts/week2_key_numbers.py", "python scripts/week2_key_numbers.py   # Day 14 headline numbers for the Week 2 summary"),
     ("scripts/check_repo.py", "python scripts/check_repo.py   # Day 15 repository hygiene check (run before committing)"),
+    ("scripts/build_findings.py", "python scripts/build_findings.py   # Day 16 findings draft and table catalog from the result tables"),
+    ("scripts/run_experiments.py", "python scripts/run_experiments.py --year 2024 --month 1   # Day 17 experiments: hub clusters vs rule labels, rain by daypart"),
+    ("scripts/export_for_looker.py", "python scripts/export_for_looker.py   # Day 18 flat CSV exports for the Looker Studio dashboard"),
 ]
 STATUS = [
     ("Day 4", "- Day 4: retail POI ingestion from OpenStreetMap and hub catchment summary. See [docs/day4_osm_retail_pois.md](docs/day4_osm_retail_pois.md)."),
@@ -37,8 +40,14 @@ STATUS = [
     ("Day 13", "- Day 13: baseline hourly demand forecasts (seasonal naive, hour-of-week mean, + weather) with a time-ordered test. See [docs/day13_forecast_baselines.md](docs/day13_forecast_baselines.md)."),
     ("Day 14", "- Day 14: Week 2 summary, key-number report and a weather-interpolation quality check. See [docs/week2_summary.md](docs/week2_summary.md)."),
     ("Day 15", "- Day 15: repository hygiene check, Makefile shortcuts and reproducibility guide. See [docs/day15_reproducibility.md](docs/day15_reproducibility.md)."),
+    ("Day 16", "- Day 16: generated findings draft and table catalog, ready for the final report. See [docs/day16_findings_wrapup.md](docs/day16_findings_wrapup.md)."),
+    ("Day 17", "- Day 17: experiments testing earlier assumptions (hub clusters vs rule labels, rain effect by time of day, forecast ablation). See [docs/day17_experiments.md](docs/day17_experiments.md)."),
+    ("Day 18", "- Day 18: tidy CSV exports and build guide for a Looker Studio dashboard. See [docs/day18_looker_studio.md](docs/day18_looker_studio.md)."),
 ]
 LOG_ROWS = {
+    18: "| 18 | 2026-12-07 | Added flat, typed CSV exports (hub summary with map coordinates, hourly rhythm, city hourly, weather effect, forecast accuracy, correlations) for a Looker Studio dashboard, with a page-by-page build guide and Makefile target, with tests |",
+    17: "| 17 | 2026-11-25 | Ran two experiments: k-means hub clusters compared with the rule-based rhythm labels (adjusted Rand index, silhouette, seed stability) and rain effect by daypart with a forecast ablation; added a design hook to the weather forecast model, with tests |",
+    16: "| 16 | 2026-11-24 | Added a generated findings draft (coverage, hub profiles, retail-mobility correlations, weather, forecasts, quality, limitations) and a table catalog built from the result tables, plus a Makefile findings target, with tests |",
     15: "| 15 | 2026-11-23 | Added a repository hygiene check (forbidden/large files, script docstrings, docs index, gitignore rules), Makefile shortcuts and a reproducibility guide; added a documentation index to the README and ignore rules for zip/PDF files, with tests |",
     14: "| 14 | 2026-11-23 | Added a quality check for interpolated weather hours, a generated key-numbers report (quality, forecast accuracy, cross-month stability) and the Week 2 summary with mentor update draft, with tests |",
     13: "| 13 | 2026-11-21 | Added baseline hourly demand forecasts (seasonal naive, hour-of-week mean, hour-of-week + weather fitted by backfitting) with a time-ordered holdout, city and hub accuracy tables, figure and report, with tests |",
