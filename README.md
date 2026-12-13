@@ -39,6 +39,16 @@ python scripts/ingest_tlc.py --year 2024 --month 1   # Day 3 TLC ingestion (need
 python scripts/ingest_osm.py        # Day 4 OpenStreetMap retail POIs (needs internet)
 ```
 
+## Interactive Dashboard
+After generating the report tables, launch the Streamlit dashboard from the repository root:
+```bash
+streamlit run dashboards/app.py
+```
+Use the sidebar to select months and explore city-level mobility, hub rhythms, weather comparisons,
+retail correlations and forecast baselines. If no processed panels are available, the dashboard
+shows the commands needed to generate them. For a self-contained offline report, run
+`python scripts/build_dashboard.py` to create `reports/dashboard.html`.
+
 ## Progress
 See [docs/progress_log.md](docs/progress_log.md) for the daily log.
 
