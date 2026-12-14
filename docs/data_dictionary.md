@@ -94,3 +94,15 @@ One row per hub: `hub_id, hub_name, hub_type, radius_m, poi_total, poi_per_km2, 
 
 ### reports/tables/osm_category_counts.csv (committed)
 `category, poi_count, named_share, opening_hours_share` - overall POI counts and tag completeness.
+
+### Day 10 tables
+See [day10_retail_vs_mobility.md](day10_retail_vs_mobility.md) for `hub_feature_table_YYYY-MM.csv` (retail + mobility features per hub) and `retail_mobility_correlations_YYYY-MM.csv`.
+
+### Day 9 tables
+See [day9_hub_rhythm_eda.md](day9_hub_rhythm_eda.md) for `hub_rhythm_stats_YYYY-MM.csv` (peaks, dayparts, weekend ratio, rhythm label) and `hub_hourly_rhythm_YYYY-MM.csv`.
+
+### Day 8 tables
+See [day8_zone_hub_mapping.md](day8_zone_hub_mapping.md) for `data/reference/zone_hub_map.csv` (zone -> hub), `hub_mode_summary_YYYY-MM.csv` and the `taxi_pickups` column of the hub panel.
+
+### Day 11 tables
+See [day11_multi_month.md](day11_multi_month.md) for `monthly_overview.csv`, `rhythm_label_stability.csv`, `hub_rank_stability.csv`, `correlation_consistency.csv`, `weather_effect_by_month.csv` and `pipeline_run_log.csv`. The weather columns also gain `weather_filled` (True if the hour was interpolated, e.g. a daylight-saving gap).

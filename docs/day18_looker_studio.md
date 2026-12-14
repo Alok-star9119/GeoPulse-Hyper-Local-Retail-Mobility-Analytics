@@ -56,6 +56,11 @@ A hub without data has `has_data` = 0 and an **empty** total (not zero demand). 
 
 Use one theme colour per series and keep titles as findings, e.g. "Rain lowers bike use more than taxi use" only after you checked the number.
 
+## Attribution (required)
+Add a text box at the bottom of every page with the credit line from `python scripts/check_attribution.py`
+(sources: NYC TLC, Citi Bike, OpenStreetMap contributors under ODbL, Open-Meteo under CC BY 4.0).
+Details and links: `docs/data_licenses.md`.
+
 ## Mid-review talking points (about 5 minutes)
 1. Question: how do retail surroundings and weather shape local mobility in Manhattan?
 2. Data and method: four public sources, 10 hubs, hourly panel, 19 quality checks, tests.
