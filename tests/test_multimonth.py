@@ -138,3 +138,8 @@ def test_render_report(tables):
 
 def test_empty_correlations_do_not_crash():
     assert mm.correlation_consistency(pd.DataFrame()).empty
+
+
+def test_discover_months_returns_empty_for_missing_directory(tmp_path):
+    missing = tmp_path / "not-created-yet"
+    assert mm.discover_months(missing) == []

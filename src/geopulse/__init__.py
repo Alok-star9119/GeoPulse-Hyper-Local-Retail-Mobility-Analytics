@@ -1,3 +1,3 @@
 """GeoPulse: Hyper-Local Retail Mobility Analytics."""
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"

@@ -22,7 +22,10 @@ MIN_ABS_RHO = 0.3          # a relationship must be at least this strong, with t
 def discover_months(tables: Path, template: str = "hub_rhythm_stats_{ym}.csv") -> list[str]:
     """Months (YYYY-MM) that have the given per-month table, sorted."""
     pat = re.compile("^" + re.escape(template).replace(re.escape("{ym}"), r"(\d{4}-\d{2})") + "$")
-    found = [m.group(1) for f in Path(tables).iterdir() if (m := pat.match(f.name))]
+    root = Path(tables)
+    if not root.is_dir():
+        return []
+    found = [m.group(1) for f in root.iterdir() if (m := pat.match(f.name)) and f.is_file()]
     return sorted(found)
 
 

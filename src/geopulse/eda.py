@@ -74,15 +74,24 @@ def weekend_ratio(hub_rows: pd.DataFrame, metric: str) -> float:
     return float(means["weekend"] / means["weekday"])
 
 
-def classify_rhythm(rush_share, evening_share, midday_share, wk_ratio) -> str:
-    """Rule-based label. Order matters: commuter, leisure, midday, otherwise mixed."""
+def default_thresholds() -> dict:
+    return {"rush": COMMUTER_RUSH_SHARE, "max_weekend": COMMUTER_MAX_WEEKEND, "evening": LEISURE_EVENING_SHARE,
+            "min_weekend": LEISURE_MIN_WEEKEND, "midday": MIDDAY_SHARE}
+
+
+def classify_rhythm(rush_share, evening_share, midday_share, wk_ratio, thresholds: dict | None = None) -> str:
+    """Rule-based label. Order matters: commuter, leisure, midday, otherwise mixed.
+
+    `thresholds` (keys of default_thresholds()) lets Day 26 test how sensitive labels are to the cut-offs.
+    """
+    t = {**default_thresholds(), **(thresholds or {})}
     if any(pd.isna(x) for x in (rush_share, evening_share, midday_share)):
         return "no data"
-    if rush_share >= COMMUTER_RUSH_SHARE and (pd.isna(wk_ratio) or wk_ratio < COMMUTER_MAX_WEEKEND):
+    if rush_share >= t["rush"] and (pd.isna(wk_ratio) or wk_ratio < t["max_weekend"]):
         return "commuter"
-    if evening_share >= LEISURE_EVENING_SHARE and (not pd.isna(wk_ratio)) and wk_ratio >= LEISURE_MIN_WEEKEND:
+    if evening_share >= t["evening"] and (not pd.isna(wk_ratio)) and wk_ratio >= t["min_weekend"]:
         return "leisure / evening"
-    if midday_share >= MIDDAY_SHARE:
+    if midday_share >= t["midday"]:
         return "midday / shopping"
     return "all-day mixed"
 

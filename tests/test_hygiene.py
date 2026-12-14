@@ -60,3 +60,35 @@ def test_git_respects_ignore(tmp_path):
     (r / "ignored.zip").write_bytes(b"x")                    # *.zip is in .gitignore, so git does not list it
     names = {f.name for f in hg.tracked_files(r)}
     assert "ignored.zip" not in names and "README.md" in names
+
+
+def test_referenced_scripts_must_exist(tmp_path):
+    r = build(tmp_path)
+    (r / "Makefile").write_text("a:\n\tpython scripts/good.py\n\tpython scripts/typo.py --x\n")
+    (r / "README.md").write_text("See docs/a.md\n`python scripts/gone.py`\n")
+    bad = hg.check_referenced_scripts(r)
+    assert bad == ["Makefile: refers to scripts/typo.py, which does not exist", "README.md: refers to scripts/gone.py, which does not exist"]
+    (tmp_path / "Makefile").unlink()
+    assert len(hg.check_referenced_scripts(r)) == 1                                    # missing Makefile is fine
+
+
+def test_script_help_check(tmp_path):
+    r = build(tmp_path)
+    (r / "scripts/argparse_ok.py").write_text('"""Run it."""\nimport argparse\nargparse.ArgumentParser().parse_args()\n')
+    (r / "scripts/boom.py").write_text('"""Run it."""\nimport argparse\nraise RuntimeError("bad import")\n')
+    (r / "scripts/needs_geopandas.py").write_text('"""Run it."""\nimport argparse\nimport geopandas\n')
+    (r / "scripts/syntax_bad.py").write_text("def (:\n")
+    bad = hg.check_script_help(r)
+    joined = " ".join(bad)
+    assert "boom.py" in joined and "bad import" in joined and "argparse_ok.py" not in joined and "syntax error" in joined
+    import importlib.util
+    if importlib.util.find_spec("geopandas") is None:                                  # optional package absent: skipped, not failed
+        assert "needs_geopandas.py" not in joined
+
+
+def test_scripts_without_argparse_are_never_executed(tmp_path):
+    r = build(tmp_path)
+    marker = tmp_path / "ran.txt"
+    (r / "scripts/side_effect.py").write_text(f'"""Writes a file when run."""\nopen({str(marker)!r}, "w").write("x")\n')
+    assert hg.check_script_help(r) == [] and not marker.exists()                       # --help must not run a script that ignores it
+    assert hg.run_all(r, deep=False).keys() != hg.run_all(r, deep=True).keys()
